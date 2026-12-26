@@ -61,6 +61,7 @@ async function rawFetch<T>(
   }
 
   try {
+    console.log("api url", `${API_CONFIG.BASE_URL}${path}`);
     const response = await fetch(`${API_CONFIG.BASE_URL}${path}`, {
       ...rest,
       headers: mergedHeaders,
