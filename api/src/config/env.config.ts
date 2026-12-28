@@ -26,6 +26,9 @@ const envSchema = z.object({
     .optional()
     .transform((v) => v === "true"),
   COOKIE_DOMAIN: z.string().optional(),
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -36,6 +39,18 @@ if (!parsed.success) {
 }
 
 const data = parsed.data;
+const cloudinaryValues = [
+  data.CLOUDINARY_CLOUD_NAME,
+  data.CLOUDINARY_API_KEY,
+  data.CLOUDINARY_API_SECRET,
+];
+
+if (cloudinaryValues.some(Boolean) && !cloudinaryValues.every(Boolean)) {
+  console.error(
+    "Invalid backend environment configuration: Cloudinary credentials must be provided together."
+  );
+  process.exit(1);
+}
 
 if (data.NODE_ENV === "production") {
   if (

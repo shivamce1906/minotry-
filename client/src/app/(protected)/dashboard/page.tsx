@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Clock,
   KeyRound,
+  PackageCheck,
   RefreshCw,
   ShieldCheck,
   Smartphone,
@@ -22,12 +23,15 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { usePermission } from "@/hooks/usePermission";
 import { useSessionsQuery } from "@/queries/session.queries";
+import { useAdminDashboardQuery } from "@/queries/admin.queries";
 import { formatRelativeTime } from "@/utils/format";
+import { formatPrice } from "@/utils/pricing";
 
 export default function DashboardPage() {
   const { user, refreshTokenNow } = useAuth();
   const { hasRole, permissions } = usePermission();
   const { data: sessions } = useSessionsQuery();
+  const { data: inventorySummary, isError: inventoryError } = useAdminDashboardQuery();
 
   const stats = useMemo(
     () => [
@@ -99,6 +103,45 @@ export default function DashboardPage() {
           </Card>
         ))}
       </div>
+
+      {hasRole(ROLES.ADMIN) && (
+        <section aria-label="Inventory dashboard" className="space-y-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Store operations
+            </p>
+            <h2 className="text-lg font-bold tracking-tight text-ink">
+              Inventory overview
+            </h2>
+          </div>
+          {inventoryError ? (
+            <Card role="alert" className="text-sm text-ink/65">
+              Could not load inventory metrics. Please refresh to try again.
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                ["Products", inventorySummary?.productCount],
+                ["Units in stock", inventorySummary?.totalUnits],
+                ["Low stock", inventorySummary?.lowStockCount],
+                ["Out of stock", inventorySummary?.outOfStockCount],
+                ["Active users", inventorySummary?.userCount],
+                ["Inventory value", inventorySummary ? formatPrice(inventorySummary.inventoryValue) : undefined],
+              ].map(([label, value]) => (
+                <Card key={label} className="space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
+                    <PackageCheck className="h-4 w-4 text-primary" />
+                    {label}
+                  </div>
+                  <p className="text-xl font-bold font-mono text-ink">
+                    {value === undefined ? "—" : value}
+                  </p>
+                </Card>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card className="space-y-4">

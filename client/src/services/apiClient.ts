@@ -49,7 +49,9 @@ async function rawFetch<T>(
   const timeout = window.setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT_MS);
 
   const mergedHeaders = new Headers(headers);
-  if (rest.body && !mergedHeaders.has("Content-Type")) {
+  const isFormData =
+    typeof FormData !== "undefined" && rest.body instanceof FormData;
+  if (rest.body && !isFormData && !mergedHeaders.has("Content-Type")) {
     mergedHeaders.set("Content-Type", "application/json");
   }
 

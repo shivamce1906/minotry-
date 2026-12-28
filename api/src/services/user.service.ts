@@ -8,6 +8,7 @@ import {
   type UserRole,
 } from "../constants";
 import { toSafeUserDTO } from "../models/user.model";
+import { ProductModel } from "../models/product.model";
 import { refreshTokenRepository } from "../repositories/refreshToken.repository";
 import { userRepository } from "../repositories/user.repository";
 import type { SafeUserDTO } from "../types/auth.types";
@@ -106,6 +107,14 @@ export const userService = {
   },
 
   async addToWishlist(userId: string, productId: string): Promise<string[]> {
+    const product = await ProductModel.findOne({ _id: productId, isActive: true });
+    if (!product) {
+      throw new AppError(
+        MESSAGES.PRODUCT_NOT_FOUND,
+        HTTP_STATUS.NOT_FOUND,
+        ERROR_CODES.PRODUCT_NOT_FOUND
+      );
+    }
     const updated = await userRepository.addToWishlist(userId, productId);
     if (!updated) {
       throw new AppError(

@@ -1,27 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ProductDetailView } from "@/components/products/ProductDetailView";
-import { getProductBySku, PRODUCTS } from "@/data/products.data";
+import { ProductDetailRoute } from "@/components/products/ProductDetailRoute";
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ sku: p.sku }));
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ sku: string }>;
-}): Promise<Metadata> {
-  const { sku } = await params;
-  const product = getProductBySku(decodeURIComponent(sku));
-  if (!product) {
-    return { title: "Product Not Found — Mintory" };
-  }
-  return {
-    title: `${product.name} — Mintory`,
-    description: product.description,
-  };
-}
+export const metadata: Metadata = {
+  title: "Product Details — Mintory",
+  description: "Explore product details, availability, and offers from Mintory.",
+};
 
 export default async function ProductDetailPage({
   params,
@@ -33,10 +16,10 @@ export default async function ProductDetailPage({
   const { sku } = await params;
   const { offer } = await searchParams;
 
-  const product = getProductBySku(decodeURIComponent(sku));
-  if (!product) {
-    notFound();
-  }
-
-  return <ProductDetailView product={product} offerId={offer} />;
+  return (
+    <ProductDetailRoute
+      sku={decodeURIComponent(sku)}
+      offerId={offer}
+    />
+  );
 }

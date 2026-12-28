@@ -21,6 +21,7 @@ import {
   type CatalogFilterState,
 } from "./ProductFilters";
 import { ProductSortBar } from "./ProductSortBar";
+import { extractErrorMessage } from "@/utils/error";
 
 const DEFAULT_FILTERS: CatalogFilterState = {
   category: "all",
@@ -34,7 +35,7 @@ const DEFAULT_FILTERS: CatalogFilterState = {
 export function CatalogView() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { data: products = [] } = useProductsQuery();
+  const { data: products = [], isPending, error } = useProductsQuery();
   const { data: categories = [] } = useCategoriesQuery();
   const { wishlistSet, addItem, toggleSaved } = useCart();
 
@@ -238,7 +239,15 @@ export function CatalogView() {
             activeFilterCount={activeFilterCount}
           />
 
-          {filteredAndSorted.length === 0 ? (
+          {error ? (
+            <Card role="alert" className="py-8 text-center text-sm text-ink/65">
+              Could not load products: {extractErrorMessage(error)}
+            </Card>
+          ) : isPending ? (
+            <Card role="status" className="py-8 text-center text-sm text-ink/65">
+              Loading products...
+            </Card>
+          ) : filteredAndSorted.length === 0 ? (
             <Card subtle className="flex flex-col items-center justify-center py-16 text-center gap-3">
               <SearchX className="h-9 w-9 text-ink/35" />
               <p className="text-base font-bold text-ink">

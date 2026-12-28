@@ -2,7 +2,7 @@
 
 import React, { useCallback } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Heart, LogIn, UserPlus } from "lucide-react";
+import { LogIn, ShoppingBag, UserPlus } from "lucide-react";
 import { Button, Modal } from "@/components/ui";
 import { ROUTES, STORE_CONSTANTS } from "@/constants";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -44,8 +44,8 @@ export function AuthPromptModal() {
     <Modal
       open={open}
       onClose={handleClose}
-      title="Sign in to save items"
-      description="Create a free account or sign in to add products to your wishlist and access them on any device."
+      title="Sign in to continue"
+      description="Create a free account or sign in to add products to your cart and save them to your wishlist across devices."
       footer={
         <>
           <Button
@@ -67,10 +67,10 @@ export function AuthPromptModal() {
     >
       <div className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary/[0.06] p-4">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-          <Heart className="h-5 w-5 fill-primary/25" />
+          <ShoppingBag className="h-5 w-5" />
         </span>
         <p className="text-sm text-ink/80 leading-relaxed">
-          Your wishlist stays synced securely with your Mintory account.
+          Your cart and saved products stay synced securely with your Mintory account.
         </p>
       </div>
     </Modal>

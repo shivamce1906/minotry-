@@ -1,13 +1,16 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { STORE_CONSTANTS } from "@/constants";
+import { useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS, STORE_CONSTANTS } from "@/constants";
 import { useToggleWishlistMutation } from "@/queries/user.queries";
+import { cartService } from "@/services/cart.service";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   addToCart,
   clearCart,
   removeFromCart,
+  setCartItems,
   setCartDrawerOpen,
   updateCartQuantity,
 } from "@/store/slices/cart.slice";
@@ -25,9 +28,11 @@ import {
   selectWishlistIds,
 } from "@/store/selectors/cart.selectors";
 import type { AppliedOfferInfo, Product } from "@/types/storefront.types";
+import { extractErrorMessage } from "@/utils/error";
 
 export function useCart() {
   const dispatch = useAppDispatch();
+  const queryClient = useQueryClient();
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const toggleWishlistMutation = useToggleWishlistMutation();
   const items = useAppSelector(selectCartItems);
@@ -42,13 +47,40 @@ export function useCart() {
 
   const wishlistSet = useMemo(() => new Set(wishlistIds), [wishlistIds]);
 
+  const persistCart = useCallback(
+    (request: Promise<Awaited<ReturnType<typeof cartService.get>>>, rollback: typeof items) => {
+      void request
+        .then((cart) => {
+          dispatch(setCartItems(cart.items));
+          queryClient.setQueryData(QUERY_KEYS.CART.CURRENT(), cart);
+        })
+        .catch((error: unknown) => {
+          dispatch(setCartItems(rollback));
+          dispatch(
+            addToast({
+              title: "Cart update failed",
+              description: extractErrorMessage(error),
+              variant: "emphasis",
+            })
+          );
+        });
+    },
+    [dispatch, queryClient]
+  );
+
   const addItem = useCallback(
     (
       product: Product,
       quantity = 1,
       appliedOffer?: AppliedOfferInfo | null
     ) => {
+      if (!isAuthenticated) {
+        dispatch(openModal(STORE_CONSTANTS.MODAL_IDS.AUTH_REQUIRED));
+        return;
+      }
+      const previousItems = items;
       dispatch(addToCart({ product, quantity, appliedOffer }));
+      persistCart(cartService.add(product.id, quantity), previousItems);
       dispatch(
         addToast({
           title: "Added to bag",
@@ -59,7 +91,7 @@ export function useCart() {
         })
       );
     },
-    [dispatch]
+    [dispatch, isAuthenticated, items, persistCart]
   );
 
   const buyNow = useCallback(
@@ -68,24 +100,48 @@ export function useCart() {
       quantity = 1,
       appliedOffer?: AppliedOfferInfo | null
     ) => {
+      if (!isAuthenticated) {
+        dispatch(openModal(STORE_CONSTANTS.MODAL_IDS.AUTH_REQUIRED));
+        return;
+      }
+      const previousItems = items;
       dispatch(addToCart({ product, quantity, appliedOffer }));
+      persistCart(cartService.add(product.id, quantity), previousItems);
       dispatch(setCartDrawerOpen(true));
     },
-    [dispatch]
+    [dispatch, isAuthenticated, items, persistCart]
   );
 
   const removeItem = useCallback(
-    (productId: string) => dispatch(removeFromCart(productId)),
-    [dispatch]
+    (productId: string) => {
+      const previousItems = items;
+      dispatch(removeFromCart(productId));
+      if (isAuthenticated) persistCart(cartService.remove(productId), previousItems);
+    },
+    [dispatch, isAuthenticated, items, persistCart]
   );
 
   const setQuantity = useCallback(
-    (productId: string, quantity: number) =>
-      dispatch(updateCartQuantity({ productId, quantity })),
-    [dispatch]
+    (productId: string, quantity: number) => {
+      const previousItems = items;
+      dispatch(updateCartQuantity({ productId, quantity }));
+      if (isAuthenticated) {
+        persistCart(
+          quantity <= 0
+            ? cartService.remove(productId)
+            : cartService.setQuantity(productId, quantity),
+          previousItems
+        );
+      }
+    },
+    [dispatch, isAuthenticated, items, persistCart]
   );
 
-  const clear = useCallback(() => dispatch(clearCart()), [dispatch]);
+  const clear = useCallback(() => {
+    const previousItems = items;
+    dispatch(clearCart());
+    if (isAuthenticated) persistCart(cartService.clear(), previousItems);
+  }, [dispatch, isAuthenticated, items, persistCart]);
 
   const toggleSaved = useCallback(
     (product: Product) => {

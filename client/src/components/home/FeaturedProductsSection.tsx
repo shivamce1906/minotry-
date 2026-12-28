@@ -17,10 +17,11 @@ import {
 } from "@/store/selectors/cart.selectors";
 import { cn } from "@/utils/cn";
 import { ProductCard } from "./ProductCard";
+import { extractErrorMessage } from "@/utils/error";
 
 export function FeaturedProductsSection() {
   const dispatch = useAppDispatch();
-  const { data: products = [] } = useProductsQuery();
+  const { data: products = [], isPending, error } = useProductsQuery();
   const { wishlistSet, addItem, toggleSaved } = useCart();
 
   const searchQuery = useAppSelector(selectSearchQuery);
@@ -89,7 +90,15 @@ export function FeaturedProductsSection() {
         </div>
       </div>
 
-      {filteredProducts.length === 0 ? (
+      {error ? (
+        <div role="alert" className="rounded-2xl border border-ink/10 bg-ink/[0.02] px-6 py-10 text-center text-sm text-ink/65">
+          Could not load products: {extractErrorMessage(error)}
+        </div>
+      ) : isPending ? (
+        <div role="status" className="rounded-2xl border border-ink/10 bg-ink/[0.02] px-6 py-10 text-center text-sm text-ink/65">
+          Loading products...
+        </div>
+      ) : filteredProducts.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-ink/10 bg-ink/[0.02] py-14 px-6 text-center gap-3">
           <SearchX className="h-8 w-8 text-ink/40" />
           <p className="text-base font-bold text-ink">No matching products</p>

@@ -93,6 +93,9 @@ const cartSlice = createSlice({
     clearCart(state) {
       state.items = [];
     },
+    setCartItems(state, action: PayloadAction<CartItem[]>) {
+      state.items = action.payload;
+    },
     toggleWishlist(state, action: PayloadAction<string>) {
       const id = action.payload;
       if (state.wishlistIds.includes(id)) {
@@ -127,6 +130,7 @@ export const {
   removeFromCart,
   updateCartQuantity,
   clearCart,
+  setCartItems,
   toggleWishlist,
   setWishlistIds,
   setSearchQuery,
