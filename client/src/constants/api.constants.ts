@@ -26,4 +26,22 @@ export const API_ENDPOINTS = {
       `/users/me/wishlist/${encodeURIComponent(productId)}`,
     UPDATE_ROLE: (id: string) => `/users/${id}/role`,
   },
+  PRODUCTS: {
+    LIST: "/products",
+    BY_SKU: (sku: string) => `/products/${encodeURIComponent(sku)}`,
+    CATEGORIES: "/products/categories",
+    CATEGORY: (id: string) => `/products/categories/${encodeURIComponent(id)}`,
+    CREATE: "/products",
+    UPDATE: (id: string) => `/products/${encodeURIComponent(id)}`,
+    DELETE: (id: string) => `/products/${encodeURIComponent(id)}`,
+    UPLOAD_IMAGE: "/products/images",
+    DELETE_IMAGE: "/products/images/delete",
+  },
+  CART: {
+    BASE: "/cart",
+    ITEM: (productId: string) => `/cart/${encodeURIComponent(productId)}`,
+  },
+  ADMIN: {
+    DASHBOARD: "/admin/dashboard",
+  },
 } as const;

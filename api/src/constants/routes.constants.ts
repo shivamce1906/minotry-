@@ -22,4 +22,21 @@ export const API_ROUTES = {
     WISHLIST_ITEM: "/me/wishlist/:productId",
     ROLE: "/:id/role",
   },
+  PRODUCTS: {
+    BASE: "/products",
+    CATEGORIES: "/categories",
+    CATEGORY_BY_ID: "/categories/:id",
+    BY_SKU: "/:sku",
+    BY_ID: "/:id",
+    IMAGES: "/images",
+    IMAGE_DELETE: "/images/delete",
+  },
+  CART: {
+    BASE: "/cart",
+    ITEM: "/:productId",
+  },
+  ADMIN: {
+    BASE: "/admin",
+    DASHBOARD: "/dashboard",
+  },
 } as const;

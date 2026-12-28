@@ -44,8 +44,7 @@ export const addWishlistSchema = z.object({
     productId: z
       .string()
       .trim()
-      .min(1, "Product ID is required")
-      .max(64, "Product ID is too long"),
+      .regex(/^[a-f\d]{24}$/i, "Invalid product ID"),
   }),
 });
 
@@ -54,8 +53,7 @@ export const wishlistParamSchema = z.object({
     productId: z
       .string()
       .trim()
-      .min(1, "Product ID is required")
-      .max(64, "Product ID is too long"),
+      .regex(/^[a-f\d]{24}$/i, "Invalid product ID"),
   }),
 });
 

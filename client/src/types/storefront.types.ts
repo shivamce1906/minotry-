@@ -44,6 +44,7 @@ export interface Product {
   badge?: string;
   tags: Array<"bestseller" | "new" | "top-rated" | "flash">;
   imageSrc: string;
+  imagePublicIds?: string[];
   gallery: string[];
   description: string;
   highlights: string[];

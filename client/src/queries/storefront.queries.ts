@@ -3,15 +3,12 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants";
 import { HERO_OFFERS } from "@/data/offers.data";
-import { CATEGORIES, PRODUCTS } from "@/data/products.data";
+import { productService } from "@/services/product.service";
 import { useAppDispatch } from "@/store/hooks";
 import { setNewsletterSubscribed } from "@/store/slices/cart.slice";
 import { addToast } from "@/store/slices/ui.slice";
 
-/**
- * Storefront React Query hooks backed by typed seed catalog data.
- * Ready to swap fetchers to `/api/v1/offers` and `/api/v1/products` when DB is live.
- */
+/** Storefront data hooks. Offers remain locally configured; catalog data is API-backed. */
 export function useOffersQuery() {
   return useQuery({
     queryKey: QUERY_KEYS.STOREFRONT.OFFERS(),
@@ -24,8 +21,7 @@ export function useOffersQuery() {
 export function useCategoriesQuery() {
   return useQuery({
     queryKey: QUERY_KEYS.STOREFRONT.CATEGORIES(),
-    queryFn: async () => CATEGORIES,
-    initialData: CATEGORIES,
+    queryFn: () => productService.categories(),
     staleTime: 10 * 60 * 1000,
   });
 }
@@ -33,9 +29,16 @@ export function useCategoriesQuery() {
 export function useProductsQuery() {
   return useQuery({
     queryKey: QUERY_KEYS.STOREFRONT.PRODUCTS(),
-    queryFn: async () => PRODUCTS,
-    initialData: PRODUCTS,
+    queryFn: () => productService.list(),
     staleTime: 5 * 60 * 1000,
+  });
+}
+
+export function useProductQuery(sku: string) {
+  return useQuery({
+    queryKey: QUERY_KEYS.STOREFRONT.PRODUCT(sku),
+    queryFn: () => productService.getBySku(sku),
+    enabled: Boolean(sku),
   });
 }
 
