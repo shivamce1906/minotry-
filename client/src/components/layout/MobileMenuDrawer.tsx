@@ -15,11 +15,16 @@ export function MobileMenuDrawer() {
   const dispatch = useAppDispatch();
   const open = useAppSelector(selectMobileDrawerOpen);
   const { isAuthenticated, user } = useAuth();
-  const { wishlistCount } = useCart();
+  const { wishlistCount, openWishlist } = useCart();
 
   const close = useCallback(() => {
     dispatch(setMobileDrawerOpen(false));
   }, [dispatch]);
+
+  const handleWishlist = useCallback(() => {
+    close();
+    openWishlist();
+  }, [close, openWishlist]);
 
   useEffect(() => {
     if (!open) return;
@@ -75,16 +80,16 @@ export function MobileMenuDrawer() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/#featured"
-            onClick={close}
+          <button
+            type="button"
+            onClick={handleWishlist}
             className="flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-semibold text-ink/85 hover:bg-primary/10 hover:text-primary transition-colors"
           >
             <span className="flex items-center gap-2.5">
               <Heart className="h-4 w-4" /> Wishlist
             </span>
             <span className="font-mono text-xs text-ink/50">{wishlistCount}</span>
-          </Link>
+          </button>
 
           {isAuthenticated && (
             <div className="pt-4 mt-4 border-t border-ink/10 space-y-1">

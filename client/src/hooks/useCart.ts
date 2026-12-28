@@ -12,6 +12,7 @@ import {
   removeFromCart,
   setCartItems,
   setCartDrawerOpen,
+  setWishlistDrawerOpen,
   updateCartQuantity,
 } from "@/store/slices/cart.slice";
 import { addToast, openModal } from "@/store/slices/ui.slice";
@@ -25,6 +26,7 @@ import {
   selectCartSubtotal,
   selectCartTotal,
   selectWishlistCount,
+  selectWishlistDrawerOpen,
   selectWishlistIds,
 } from "@/store/selectors/cart.selectors";
 import type { AppliedOfferInfo, Product } from "@/types/storefront.types";
@@ -38,6 +40,7 @@ export function useCart() {
   const items = useAppSelector(selectCartItems);
   const wishlistIds = useAppSelector(selectWishlistIds);
   const cartDrawerOpen = useAppSelector(selectCartDrawerOpen);
+  const wishlistDrawerOpen = useAppSelector(selectWishlistDrawerOpen);
   const count = useAppSelector(selectCartCount);
   const wishlistCount = useAppSelector(selectWishlistCount);
   const mrpTotal = useAppSelector(selectCartMrpTotal);
@@ -76,7 +79,7 @@ export function useCart() {
     ) => {
       if (!isAuthenticated) {
         dispatch(openModal(STORE_CONSTANTS.MODAL_IDS.AUTH_REQUIRED));
-        return;
+        return false;
       }
       const previousItems = items;
       dispatch(addToCart({ product, quantity, appliedOffer }));
@@ -90,6 +93,7 @@ export function useCart() {
           variant: "primary",
         })
       );
+      return true;
     },
     [dispatch, isAuthenticated, items, persistCart]
   );
@@ -102,12 +106,13 @@ export function useCart() {
     ) => {
       if (!isAuthenticated) {
         dispatch(openModal(STORE_CONSTANTS.MODAL_IDS.AUTH_REQUIRED));
-        return;
+        return false;
       }
       const previousItems = items;
       dispatch(addToCart({ product, quantity, appliedOffer }));
       persistCart(cartService.add(product.id, quantity), previousItems);
       dispatch(setCartDrawerOpen(true));
+      return true;
     },
     [dispatch, isAuthenticated, items, persistCart]
   );
@@ -165,12 +170,26 @@ export function useCart() {
     [dispatch]
   );
 
+  const openWishlist = useCallback(() => {
+    if (!isAuthenticated) {
+      dispatch(openModal(STORE_CONSTANTS.MODAL_IDS.AUTH_REQUIRED));
+      return;
+    }
+    dispatch(setWishlistDrawerOpen(true));
+  }, [dispatch, isAuthenticated]);
+
+  const closeWishlist = useCallback(
+    () => dispatch(setWishlistDrawerOpen(false)),
+    [dispatch]
+  );
+
   return useMemo(
     () => ({
       items,
       wishlistIds,
       wishlistSet,
       cartDrawerOpen,
+      wishlistDrawerOpen,
       count,
       wishlistCount,
       mrpTotal,
@@ -185,12 +204,15 @@ export function useCart() {
       toggleSaved,
       openDrawer,
       closeDrawer,
+      openWishlist,
+      closeWishlist,
     }),
     [
       items,
       wishlistIds,
       wishlistSet,
       cartDrawerOpen,
+      wishlistDrawerOpen,
       count,
       wishlistCount,
       mrpTotal,
@@ -205,6 +227,8 @@ export function useCart() {
       toggleSaved,
       openDrawer,
       closeDrawer,
+      openWishlist,
+      closeWishlist,
     ]
   );
 }

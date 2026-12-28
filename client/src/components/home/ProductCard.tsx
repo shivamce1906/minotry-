@@ -13,7 +13,7 @@ export interface ProductCardProps {
   product: Product;
   isWishlisted: boolean;
   showStockProgress?: boolean;
-  onAddToCart: (product: Product) => void;
+  onAddToCart: (product: Product) => boolean;
   onToggleWishlist: (product: Product) => void;
 }
 
@@ -30,7 +30,7 @@ export const ProductCard = React.memo(function ProductCard({
     (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
       event.stopPropagation();
-      onAddToCart(product);
+      if (!onAddToCart(product)) return;
       setJustAdded(true);
       window.setTimeout(() => setJustAdded(false), 1200);
     },
