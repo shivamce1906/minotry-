@@ -1,4 +1,4 @@
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { ERROR_CODES, HTTP_STATUS, MESSAGES, RATE_LIMITS } from "../constants";
 
 function createLimiter(max: number) {
