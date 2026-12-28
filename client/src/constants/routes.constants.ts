@@ -7,6 +7,8 @@ export const ROUTES = {
   SESSIONS: "/sessions",
   SETTINGS: "/settings",
   ADMIN_USERS: "/admin/users",
+  ADMIN_OFFERS: "/admin/offers",
+  ADMIN_ADD_PRODUCT: "/admin/products/new",
 } as const;
 
 export const AUTH_ROUTES: readonly string[] = [
@@ -20,4 +22,6 @@ export const PROTECTED_ROUTES: readonly string[] = [
   ROUTES.SESSIONS,
   ROUTES.SETTINGS,
   ROUTES.ADMIN_USERS,
+  ROUTES.ADMIN_OFFERS,
+  ROUTES.ADMIN_ADD_PRODUCT,
 ];

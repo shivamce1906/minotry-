@@ -10,6 +10,20 @@ export interface AdminDashboardSummary {
   inventoryValue: number;
 }
 
+export interface CreateOfferPayload {
+  label: string;
+  discountPercent: number;
+  productId?: string;
+}
+
+export interface CreatedOffer {
+  scope: "all" | "product";
+  productId?: string;
+  label: string;
+  discountPercent: number;
+  updatedCount: number;
+}
+
 export const adminService = {
   async getDashboardSummary() {
     const response = await apiRequest<{ summary: AdminDashboardSummary }>(
@@ -17,5 +31,16 @@ export const adminService = {
       { method: "GET" }
     );
     return response.data.summary;
+  },
+
+  async createOffer(payload: CreateOfferPayload) {
+    const response = await apiRequest<{ offer: CreatedOffer }>(
+      API_ENDPOINTS.ADMIN.OFFERS,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+    return response.data.offer;
   },
 };

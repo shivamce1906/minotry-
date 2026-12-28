@@ -52,6 +52,7 @@ export const MESSAGES = {
   INVALID_IMAGE: "Upload a valid JPEG, PNG, or WebP image up to 5 MB.",
   IMAGE_IN_USE: "Remove this image from its product before deleting it.",
   DASHBOARD_FETCHED: "Dashboard metrics fetched successfully.",
+  OFFER_CREATED: "Product offer created successfully.",
   CANNOT_DEMOTE_SELF: "You cannot remove your own admin role.",
   VALIDATION_FAILED: "Please check the submitted fields.",
   RATE_LIMITED: "Too many requests. Please wait a moment and try again.",

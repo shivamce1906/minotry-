@@ -6,11 +6,13 @@ import { usePathname } from "next/navigation";
 import {
   Boxes,
   LayoutDashboard,
+  PackagePlus,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
   Shield,
   Smartphone,
+  Tag,
 } from "lucide-react";
 import { ROLES, ROUTES, UI_MESSAGES, type UserRole } from "@/constants";
 import { usePermission } from "@/hooks/usePermission";
@@ -31,6 +33,18 @@ export const NAV_ITEMS: NavItem[] = [
     href: ROUTES.ADMIN_USERS,
     label: "Team & Roles",
     icon: Shield,
+    roles: [ROLES.ADMIN],
+  },
+  {
+    href: ROUTES.ADMIN_OFFERS,
+    label: "Offers",
+    icon: Tag,
+    roles: [ROLES.ADMIN],
+  },
+  {
+    href: ROUTES.ADMIN_ADD_PRODUCT,
+    label: "Add Product",
+    icon: PackagePlus,
     roles: [ROLES.ADMIN],
   },
 ];

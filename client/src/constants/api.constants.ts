@@ -43,5 +43,6 @@ export const API_ENDPOINTS = {
   },
   ADMIN: {
     DASHBOARD: "/admin/dashboard",
+    OFFERS: "/admin/offers",
   },
 } as const;
