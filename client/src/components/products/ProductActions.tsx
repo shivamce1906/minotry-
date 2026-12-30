@@ -48,7 +48,7 @@ export const ProductActions = React.memo(function ProductActions({
   }, [product.stock]);
 
   const handleAddToCart = useCallback(() => {
-    addItem(product, quantity, appliedOffer);
+    if (!addItem(product, quantity, appliedOffer)) return;
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1400);
   }, [addItem, product, quantity, appliedOffer]);

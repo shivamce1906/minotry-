@@ -39,13 +39,14 @@ import {
 } from "@/store/selectors/cart.selectors";
 import { CartDrawer } from "./CartDrawer";
 import { MobileMenuDrawer } from "./MobileMenuDrawer";
+import { WishlistDrawer } from "./WishlistDrawer";
 
 export function SiteHeader() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { user, initials, isAuthenticated, logout } = useAuth();
   const { hasRole } = usePermission();
-  const { count, wishlistCount, openDrawer } = useCart();
+  const { count, wishlistCount, openDrawer, openWishlist } = useCart();
 
   const searchQuery = useAppSelector(selectSearchQuery);
   const announcementDismissed = useAppSelector(selectAnnouncementDismissed);
@@ -191,10 +192,11 @@ export function SiteHeader() {
             </button>
 
             {/* Wishlist indicator */}
-            <Link
-              href="/#featured"
+            <button
+              type="button"
+              onClick={openWishlist}
               aria-label={`Wishlist (${wishlistCount} saved)`}
-              className="relative hidden sm:flex h-10 w-10 items-center justify-center rounded-xl text-ink/75 hover:bg-ink/5 hover:text-primary transition-colors"
+              className="relative hidden sm:flex h-10 w-10 items-center justify-center rounded-xl text-ink/75 hover:bg-ink/5 hover:text-primary transition-colors cursor-pointer"
             >
               <Heart className="h-5 w-5" />
               {wishlistCount > 0 && (
@@ -202,7 +204,7 @@ export function SiteHeader() {
                   {wishlistCount}
                 </span>
               )}
-            </Link>
+            </button>
 
             {/* Cart button */}
             <button
@@ -335,6 +337,7 @@ export function SiteHeader() {
 
       <MobileMenuDrawer />
       <CartDrawer />
+      <WishlistDrawer />
     </>
   );
 }

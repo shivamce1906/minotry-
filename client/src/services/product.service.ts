@@ -17,6 +17,11 @@ export interface ProductListFilters {
   limit?: number;
 }
 
+export type CreateProductDetails = Omit<
+  Product,
+  "id" | "createdAt" | "imageSrc" | "imagePublicIds" | "gallery"
+>;
+
 function toQueryString(filters: ProductListFilters = {}): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) {

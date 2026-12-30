@@ -38,5 +38,6 @@ export const API_ROUTES = {
   ADMIN: {
     BASE: "/admin",
     DASHBOARD: "/dashboard",
+    OFFERS: "/offers",
   },
 } as const;

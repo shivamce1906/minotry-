@@ -9,6 +9,8 @@ export const selectSelectedCategory = (state: RootState) =>
   state.cart.selectedCategory;
 export const selectCartDrawerOpen = (state: RootState) =>
   state.cart.cartDrawerOpen;
+export const selectWishlistDrawerOpen = (state: RootState) =>
+  state.cart.wishlistDrawerOpen;
 export const selectAnnouncementDismissed = (state: RootState) =>
   state.cart.announcementDismissed;
 export const selectNewsletterEmail = (state: RootState) =>

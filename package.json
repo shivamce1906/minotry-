@@ -10,6 +10,7 @@
     "build:client": "next build client",
     "start:client": "next start client",
     "start:api": "tsx api/src/server.ts",
+    "seed:products": "tsx api/src/seeds/sample-products.ts",
     "typecheck": "npm run typecheck:client && npm run typecheck:api",
     "typecheck:client": "tsc -p client/tsconfig.json --noEmit",
     "typecheck:api": "tsc -p api/tsconfig.json --noEmit",

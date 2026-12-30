@@ -8,6 +8,7 @@ export interface CartState {
   searchQuery: string;
   selectedCategory: string;
   cartDrawerOpen: boolean;
+  wishlistDrawerOpen: boolean;
   announcementDismissed: boolean;
   newsletterEmail: string | null;
 }
@@ -18,6 +19,7 @@ const initialState: CartState = {
   searchQuery: "",
   selectedCategory: "all",
   cartDrawerOpen: false,
+  wishlistDrawerOpen: false,
   announcementDismissed: false,
   newsletterEmail: null,
 };
@@ -116,6 +118,9 @@ const cartSlice = createSlice({
     setCartDrawerOpen(state, action: PayloadAction<boolean>) {
       state.cartDrawerOpen = action.payload;
     },
+    setWishlistDrawerOpen(state, action: PayloadAction<boolean>) {
+      state.wishlistDrawerOpen = action.payload;
+    },
     dismissAnnouncement(state) {
       state.announcementDismissed = true;
     },
@@ -136,6 +141,7 @@ export const {
   setSearchQuery,
   setSelectedCategory,
   setCartDrawerOpen,
+  setWishlistDrawerOpen,
   dismissAnnouncement,
   setNewsletterSubscribed,
 } = cartSlice.actions;
